@@ -209,6 +209,12 @@ function editorView() {
 }
 
 function saveView() {
+  const canShare = editor.shareFile && typeof navigator.share === "function" && navigator.canShare?.({files: [editor.shareFile]});
+  const canCopy = typeof ClipboardItem !== "undefined" && navigator.clipboard?.write;
+  const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const saveHint = canShare
+    ? (appleMobile ? "点「保存或分享」后，在系统菜单中选「存储图像」。" : "点「保存或分享」可打开系统菜单。")
+    : (appleMobile ? "下载后，在「文件」中打开图片，点「分享 → 存储图像」。若微信无法下载，可从右上角菜单用 Safari 打开活动页后再制作。" : "");
   return `
     <section class="flow">
       <div class="panel">
@@ -218,11 +224,13 @@ function saveView() {
           <p>北京大学深圳研究生院祝您前程似锦，所行皆坦途。</p>
         </div>
         <img class="save-image" src="${editor.output}" alt="生成的院庆头像">
-        <p class="save-tip">微信中可长按上方图片，选择「保存图片」。</p>
-        <div class="flow-actions">
-          <button class="secondary" type="button" data-action="edit">返回编辑</button>
-          <a class="primary" href="${editor.output}" download="南燕院庆头像.png">下载 PNG</a>
+        <div class="save-tools">
+          ${canShare ? '<button class="primary" type="button" data-action="share-image">保存或分享</button>' : ""}
+          <a class="${canShare ? "secondary" : "primary"}" href="${editor.output}" download="南燕院庆头像.png">下载图片</a>
+          ${canCopy ? '<button class="quiet" type="button" data-action="copy-image">复制图片</button>' : ""}
         </div>
+        <p class="save-tip" id="save-status" role="status">${saveHint}</p>
+        <button class="quiet" type="button" data-action="edit">返回编辑</button>
       </div>
     </section>`;
 }
@@ -231,6 +239,11 @@ function show(view, focus = true) {
   const draw = { home: homeView, quiz: quizView, result: resultView, editor: editorView, save: saveView };
   clearTimeout(advanceTimer);
   advanceTimer = null;
+  if (screen === "save" && editor?.output) {
+    URL.revokeObjectURL(editor.output);
+    editor.output = "";
+    editor.shareFile = null;
+  }
   screen = view;
   document.body.dataset.view = view;
   app.innerHTML = draw[view]();
@@ -292,10 +305,13 @@ function renderAvatar() {
     const scale = Math.max(photoSize / source.naturalWidth, photoSize / source.naturalHeight) * editor.zoom;
     const width = source.naturalWidth * scale;
     const height = source.naturalHeight * scale;
-    const maxX = Math.max(0, (width - photoSize) / 2);
-    const maxY = Math.max(0, (height - photoSize) / 2);
+    // Let either edge cross the canvas while keeping the photo under its center.
+    const maxX = width / 2;
+    const maxY = height / 2;
     editor.x = Math.min(maxX, Math.max(-maxX, editor.x));
     editor.y = Math.min(maxY, Math.max(-maxY, editor.y));
+    context.fillStyle = "#f4ecdf";
+    context.fillRect(0, 0, photoSize, photoSize);
     context.drawImage(source, (photoSize - width) / 2 + editor.x, (photoSize - height) / 2 + editor.y, width, height);
   }
   if (editor.overlay) context.drawImage(editor.overlay, 0, 0, photoSize, photoSize);
@@ -395,11 +411,31 @@ function selectFrame(id) {
 
 function exportAvatar() {
   if (!editor.photo || !editor.overlay) return;
+  const canvas = document.querySelector("#avatar");
   try {
-    editor.output = document.querySelector("#avatar").toDataURL("image/png");
-    show("save");
+    canvas.toBlob(blob => {
+      if (!canvas.isConnected) return;
+      if (!blob) return photoError("图片生成失败，请重试。");
+      editor.output = URL.createObjectURL(blob);
+      editor.shareFile = typeof File === "function" ? new File([blob], "南燕院庆头像.png", {type: blob.type}) : blob;
+      show("save");
+    }, "image/png");
   } catch {
     photoError("生成失败，请重新选择照片后再试。");
+  }
+}
+
+async function saveToDevice(action) {
+  const status = document.querySelector("#save-status");
+  try {
+    if (action === "share-image") {
+      await navigator.share({files: [editor.shareFile]});
+    } else {
+      await navigator.clipboard.write([new ClipboardItem({"image/png": editor.shareFile})]);
+      status.textContent = "图片已复制。可粘贴到备忘录，再点图片的分享菜单保存。";
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") status.textContent = "当前浏览器未能完成操作。可点「下载图片」，或在 Safari 中打开活动页后重新制作并保存。";
   }
 }
 
@@ -408,8 +444,8 @@ document.addEventListener("click", event => {
   if (!button) return;
   switch (button.dataset.action) {
     case "home":
-      editor = null;
       show("home");
+      editor = null;
       break;
     case "start":
       answers = [];
@@ -449,6 +485,8 @@ document.addEventListener("click", event => {
     case "group": selectGroup(Number(button.dataset.index)); break;
     case "frame": selectFrame(button.dataset.id); break;
     case "export": exportAvatar(); break;
+    case "share-image":
+    case "copy-image": saveToDevice(button.dataset.action); break;
     case "edit": show("editor"); break;
   }
 });

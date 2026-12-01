@@ -11,6 +11,18 @@
   <script defer src="app.js"></script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <filter id="shore-ink" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".45 .69 .94 1"/>
+          <feFuncG type="table" tableValues=".09 .30 .68 1"/>
+          <feFuncB type="table" tableValues=".09 .26 .62 1"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
   <div class="shell">
     <header class="topbar">
       <button class="brand" type="button" data-action="home" aria-label="返回院庆头像首页">
@@ -20,7 +32,7 @@
     </header>
     <main id="app"></main>
   </div>
-  <footer class="shore" aria-hidden="true">
+  <footer class="shore" aria-hidden="true" style="filter:url(#shore-ink)">
     <img src="assets/shore-west.webp" alt=""><span class="shore-water"></span><img src="assets/shore-east.webp" alt="">
   </footer>
   <noscript>请启用 JavaScript 后打开院庆头像页面。</noscript>
