@@ -6,34 +6,24 @@
   <meta name="theme-color" content="#fbf7ee">
   <meta name="description" content="参加校园人格测试，或直接制作一张南燕 25 周年院庆头像。">
   <title>南燕 25 周年 · 院庆头像</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=bilingual1">
   <script defer src="data.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="language.js?v=1"></script>
+  <script defer src="app.js?v=bilingual1"></script>
 </head>
 <body>
-  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
-    <defs>
-      <filter id="shore-ink" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values="0"/>
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues=".45 .69 .94 1"/>
-          <feFuncG type="table" tableValues=".09 .30 .68 1"/>
-          <feFuncB type="table" tableValues=".09 .26 .62 1"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
   <div class="shell">
     <header class="topbar">
       <button class="brand" type="button" data-action="home" aria-label="返回院庆头像首页">
         <img class="brand-logo" src="assets/anniversary-logo.png" width="433" height="191" alt="北京大学深圳研究生院 25 周年">
       </button>
       <button class="quiet home-link" id="home-link" type="button" data-action="home" hidden>返回首页</button>
+      <button class="language-toggle" id="language-toggle" type="button" data-action="language" lang="en" aria-label="Switch to English">English</button>
     </header>
     <main id="app"></main>
   </div>
-  <footer class="shore" aria-hidden="true" style="filter:url(#shore-ink)">
-    <img src="assets/shore-west.webp" alt=""><span class="shore-water"></span><img src="assets/shore-east.webp" alt="">
+  <footer class="shore" aria-hidden="true">
+    <img src="assets/shore-west-red.webp" alt=""><span class="shore-water"></span><img src="assets/shore-east-red.webp" alt="">
   </footer>
   <noscript>请启用 JavaScript 后打开院庆头像页面。</noscript>
 </body>

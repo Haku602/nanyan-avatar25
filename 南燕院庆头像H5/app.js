@@ -250,6 +250,7 @@ function show(view, focus = true) {
   homeLink.hidden = view === "home";
   if (view === "result") showResultGallery();
   if (view === "editor") setupEditor();
+  localize(app);
   if (focus) {
     const heading = app.querySelector("h1");
     heading.tabIndex = -1;
@@ -280,6 +281,7 @@ function frameButtons(available, selected, action) {
 function showResultGallery() {
   const available = frames.filter(frame => frame.person === resultCode);
   document.querySelector("#result-frames").innerHTML = frameButtons(available, resultFrame, "result-frame");
+  localize(document.querySelector("#result-frames"));
 }
 
 function showGallery() {
@@ -288,11 +290,13 @@ function showGallery() {
   `).join("");
   const available = editor.available.filter(frame => frame.group === editor.group);
   document.querySelector("#frame-list").innerHTML = frameButtons(available, editor.selected, "frame");
+  localize(document.querySelector(".gallery"));
 }
 
 function photoError(message) {
   const error = document.querySelector("#photo-error");
   error.textContent = message;
+  localize(error);
   error.hidden = !message;
 }
 
@@ -429,7 +433,8 @@ async function saveToDevice(action) {
   const status = document.querySelector("#save-status");
   try {
     if (action === "share-image") {
-      await navigator.share({files: [editor.shareFile]});
+      const file = new File([editor.shareFile], translated("南燕院庆头像.png"), {type: "image/png"});
+      await navigator.share({files: [file]});
     } else {
       await navigator.clipboard.write([new ClipboardItem({"image/png": editor.shareFile})]);
       status.textContent = "图片已复制。可粘贴到备忘录，再点图片的分享菜单保存。";
@@ -437,12 +442,14 @@ async function saveToDevice(action) {
   } catch (error) {
     if (error.name !== "AbortError") status.textContent = "当前浏览器未能完成操作。可点「下载图片」，或在 Safari 中打开活动页后重新制作并保存。";
   }
+  localize(status);
 }
 
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
   switch (button.dataset.action) {
+    case "language": toggleLanguage(); break;
     case "home":
       show("home");
       editor = null;
@@ -492,3 +499,4 @@ document.addEventListener("click", event => {
 });
 
 show("home", false);
+applyLanguage();
