@@ -22,6 +22,16 @@ const coverAccents = [
   ["ink2", 178,252,33,4], ["color2", 421,53,32,8],
   ["shenzhen1", 301,133,31,-8], ["shenzhen2", 365,218,29,12]
 ];
+// Tile order in assets/frame-previews-v1.webp, left to right in seven columns.
+const previewTiles = [
+  "red1", "red2", "red3", "red4", "ink1", "ink2", "ink3",
+  "color1", "color2", "shenzhen1", "shenzhen2", "shenzhen3", "shenzhen4", "building1",
+  "building2", "building3", "building4", "building5", "building6", "lsip-bear", "lcor-bear",
+  "gcor-bear", "gsop-bear", "gcip-bear", "lsir-bear", "lsip-dragon", "lcor-dragon", "gcor-dragon",
+  "gsop-dragon", "gcip-dragon", "lsir-dragon", "yumm-1", "meow-1", "ahhh-1", "wait-1",
+  "zzzz-1", "calm-1", "wait-2", "calm-2", "meow-2", "zzzz-2", "ahhh-2",
+  "yumm-2"
+];
 const frameLoads = new Map();
 window.frameImages = Object.create(null);
 
@@ -66,8 +76,14 @@ function grade(selections) {
   return bestCode;
 }
 
-function getThumbnail(frame) {
-  return "assets/" + frame.asset + ".webp";
+function framePreview(frame) {
+  const index = previewTiles.indexOf(frame.asset);
+  if (index < 0) {
+    return `<img class="frame-preview" src="assets/${frame.asset}.webp" alt="" width="240" height="240" draggable="false">`;
+  }
+  const x = (index % 7) * 100 / 6;
+  const y = Math.floor(index / 7) * 100 / 6;
+  return `<span class="frame-preview frame-tile" style="background-position:${x}% ${y}%" aria-hidden="true"></span>`;
 }
 
 function decodeImage(src) {
@@ -117,7 +133,7 @@ function anniversaryMosaic() {
   }
   return placements.map(([frame, [x, y, width, tilt]]) => {
     return `<span class="mosaic-frame" style="left:${x / 460 * 100}%;top:${y / 285 * 100}%;width:${width / 460 * 100}%;--tilt:${tilt}deg">
-      <img src="${getThumbnail(frame)}" alt="" width="240" height="240" draggable="false">
+      ${framePreview(frame)}
     </span>`;
   }).join("");
 }
@@ -188,6 +204,7 @@ function editorView() {
         <div class="panel preview-box">
           <div class="photo-stage">
             <canvas id="avatar" width="${photoSize}" height="${photoSize}" role="img" aria-label="头像合成预览"></canvas>
+            <div class="photo-frame-preview" id="photo-frame-preview" aria-hidden="true" hidden></div>
             <button class="photo-hint" id="photo-hint" type="button" data-action="photo">＋ 添加照片</button>
           </div>
           <div class="photo-tools">
@@ -274,7 +291,7 @@ function openEditor(person, preferredFrame) {
 
 function frameButtons(available, selected, action) {
   return available.map(frame => `<button class="frame" type="button" data-action="${action}" data-id="${frame.id}" aria-pressed="${frame === selected}">
-    <img src="${getThumbnail(frame)}" alt=""><span>${frame.name}</span>
+    ${framePreview(frame)}<span>${frame.name}</span>
   </button>`).join("");
 }
 
@@ -319,6 +336,12 @@ function renderAvatar() {
     context.drawImage(source, (photoSize - width) / 2 + editor.x, (photoSize - height) / 2 + editor.y, width, height);
   }
   if (editor.overlay) context.drawImage(editor.overlay, 0, 0, photoSize, photoSize);
+  const preview = document.querySelector("#photo-frame-preview");
+  preview.hidden = Boolean(editor.overlay);
+  if (!preview.hidden && preview.dataset.asset !== editor.selected.asset) {
+    preview.innerHTML = framePreview(editor.selected);
+    preview.dataset.asset = editor.selected.asset;
+  }
   canvas.parentElement.classList.toggle("has-photo", Boolean(editor.photo));
   document.querySelector("#photo-hint").hidden = Boolean(editor.photo);
   document.querySelector("#zoom-row").hidden = !editor.photo;
