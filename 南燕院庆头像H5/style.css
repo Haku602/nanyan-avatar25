@@ -33,7 +33,6 @@ body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: col
 .brand { margin-right: auto; }
 .language-toggle { order: 2; min-width: 96px; min-height: 46px; padding: 7px 16px; border: 1px solid var(--deep); border-radius: 4px; background: var(--red); color: white; font-weight: 700; font-size: 1.05rem; }
 .language-toggle:hover { background: var(--deep); }
-html:lang(en) .seal { writing-mode: horizontal-tb; white-space: nowrap; }
 html:lang(en) .flow-actions, html:lang(en) .result-navigation { flex-wrap: wrap; }
 body[data-view="home"] .topbar::after { content: ""; width: 65px; height: 44px; margin-right: 8px; background: url("assets/swallows.webp") center / contain no-repeat; }
 body[data-view="home"] .shell { flex: 1; display: flex; flex-direction: column; }
@@ -41,9 +40,7 @@ body[data-view="home"] main { flex: 1; display: grid; align-items: center; }
 .home { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; row-gap: clamp(15px, 2.4vh, 30px); padding: clamp(22px, 3.5vh, 50px) 0 10px; }
 .cover-title { font: 600 clamp(48px, min(5.4vw, 8vh), 82px)/1.12 var(--serif); letter-spacing: .015em; color: var(--ink); }
 .title-first, .title-last { display: block; width: fit-content; }
-.title-first { position: relative; }
 .title-last { margin-left: .43em; }
-.seal { position: absolute; left: calc(100% + 13px); top: .65em; padding: 3px 2px; font: 600 clamp(12px,1.06vw,16px)/1 var(--serif); letter-spacing: .03em; writing-mode: vertical-rl; color: #a1372c; border: 1px solid currentColor; border-radius: 2px 3px 1px 2px; transform: rotate(4deg); }
 .showcase { width: min(100%, clamp(680px, 62vw, 850px)); margin-top: clamp(9px, 2vh, 24px); }
 .anniversary-mosaic { width: 100%; aspect-ratio: 460 / 285; position: relative; transform: rotate(-3deg); }
 .mosaic-frame { position: absolute; transform: translate(-50%, -50%) rotate(var(--tilt)); }
@@ -153,7 +150,6 @@ body[data-view="quiz"] .shore { --height: clamp(112px, 38vw, 215px); }
   .home { padding: 27px 0 14px; row-gap: 19px; }
   .cover-title { font-size: clamp(43px, 10vw, 57px); }
   .title-last { margin-left: .68em; }
-  .seal { top: .5em; left: calc(100% + 9px); font-size: 12px; }
   .showcase { width: min(calc(100% + 10px), 680px); margin-top: 8px; }
   .routes { justify-content: center; gap: 12px 23px; }
   .route { min-height: 46px; }

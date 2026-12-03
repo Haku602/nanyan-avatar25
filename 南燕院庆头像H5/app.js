@@ -125,12 +125,12 @@ function anniversaryMosaic() {
 function homeView() {
   return `
     <section class="home">
-      <h1 class="cover-title"><span class="title-first">南燕<span class="seal">院庆</span></span><span class="title-last">头像工坊</span></h1>
+      <h1 class="cover-title"><span class="title-first">南燕</span><span class="title-last">头像工坊</span></h1>
       <div class="routes">
         <button class="route route-primary" type="button" data-action="start">测测南燕人格</button>
         <button class="route route-direct" type="button" data-action="direct">直接制作头像</button>
       </div>
-      <div class="showcase" role="img" aria-label="${frames.length} 款院庆头像框拼成的数字 25">
+      <div class="showcase" role="img" aria-label="${frames.length} 款头像框拼成的数字 25">
         <div class="anniversary-mosaic" aria-hidden="true">${anniversaryMosaic()}</div>
       </div>
     </section>`;
@@ -183,7 +183,7 @@ function editorView() {
   return `
     <section class="editor">
       ${editor.person ? `<p class="eyebrow">${people[editor.person].name} · ${editor.person}</p>` : ""}
-      <h1 class="screen-title">制作院庆头像</h1>
+      <h1 class="screen-title">制作南燕头像</h1>
       <div class="editor-grid">
         <div class="panel preview-box">
           <div class="photo-stage">
@@ -220,13 +220,13 @@ function saveView() {
       <div class="panel">
         <div class="save-greeting">
           <img src="assets/anniversary-logo-color.png" width="433" height="191" alt="">
-          <h1 class="screen-title">廿五南燕，智启新程</h1>
+          <h1 class="screen-title">智启新程</h1>
           <p>北京大学深圳研究生院祝您前程似锦，所行皆坦途。</p>
         </div>
-        <img class="save-image" src="${editor.output}" alt="生成的院庆头像">
+        <img class="save-image" src="${editor.output}" alt="已生成的南燕头像">
         <div class="save-tools">
           ${canShare ? '<button class="primary" type="button" data-action="share-image">保存或分享</button>' : ""}
-          <a class="${canShare ? "secondary" : "primary"}" href="${editor.output}" download="南燕院庆头像.png">下载图片</a>
+          <a class="${canShare ? "secondary" : "primary"}" href="${editor.output}" download="南燕头像.png">下载图片</a>
           ${canCopy ? '<button class="quiet" type="button" data-action="copy-image">复制图片</button>' : ""}
         </div>
         <p class="save-tip" id="save-status" role="status">${saveHint}</p>
@@ -421,7 +421,7 @@ function exportAvatar() {
       if (!canvas.isConnected) return;
       if (!blob) return photoError("图片生成失败，请重试。");
       editor.output = URL.createObjectURL(blob);
-      editor.shareFile = typeof File === "function" ? new File([blob], "南燕院庆头像.png", {type: blob.type}) : blob;
+      editor.shareFile = typeof File === "function" ? new File([blob], "南燕头像.png", {type: blob.type}) : blob;
       show("save");
     }, "image/png");
   } catch {
@@ -433,7 +433,7 @@ async function saveToDevice(action) {
   const status = document.querySelector("#save-status");
   try {
     if (action === "share-image") {
-      const file = new File([editor.shareFile], translated("南燕院庆头像.png"), {type: "image/png"});
+      const file = new File([editor.shareFile], translated("南燕头像.png"), {type: "image/png"});
       await navigator.share({files: [file]});
     } else {
       await navigator.clipboard.write([new ClipboardItem({"image/png": editor.shareFile})]);

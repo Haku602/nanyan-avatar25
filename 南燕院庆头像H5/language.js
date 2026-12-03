@@ -147,7 +147,8 @@ const englishPeople = {
 };
 const englishText = new Map(Object.entries({
   "南燕": "Nanyan",
-  "院庆": "25th",
+  "南燕头像工坊": "Nanyan Avatar Studio",
+  "参加校园人格测试，或直接制作一张南燕头像。": "Take the campus personality quiz or create your own Nanyan avatar.",
   "头像工坊": "Avatar Studio",
   "测测南燕人格": "Take the campus quiz",
   "直接制作头像": "Make an avatar",
@@ -160,7 +161,7 @@ const englishText = new Map(Object.entries({
   "选择专属头像框": "Choose your exclusive frame",
   "重新测试": "Retake quiz",
   "制作头像": "Create my avatar",
-  "制作院庆头像": "Anniversary avatar",
+  "制作南燕头像": "Create a Nanyan avatar",
   "头像合成预览": "Avatar preview",
   "＋ 添加照片": "＋ Add photo",
   "更换照片": "Change photo",
@@ -173,18 +174,17 @@ const englishText = new Map(Object.entries({
   "点「保存或分享」后，在系统菜单中选「存储图像」。": "Tap “Save or share”, then choose “Save Image”.",
   "点「保存或分享」可打开系统菜单。": "Tap “Save or share” to open the system menu.",
   "下载后，在「文件」中打开图片，点「分享 → 存储图像」。若微信无法下载，可从右上角菜单用 Safari 打开活动页后再制作。": "After downloading, open the image in Files and choose Share → Save Image. If WeChat blocks the download, open this page in Safari from the top-right menu and create your avatar there.",
-  "廿五南燕，智启新程": "25 years at Nanyan",
+  "智启新程": "A new chapter",
   "北京大学深圳研究生院祝您前程似锦，所行皆坦途。": "Peking University Shenzhen Graduate School wishes you a bright future, wherever your path takes you.",
-  "生成的院庆头像": "Your anniversary avatar",
+  "已生成的南燕头像": "Your finished Nanyan avatar",
   "保存或分享": "Save or share",
   "下载图片": "Download image",
   "复制图片": "Copy image",
   "返回编辑": "Back to editor",
-  "南燕院庆头像.png": "Nanyan-avatar.png",
+  "南燕头像.png": "Nanyan-avatar.png",
   "返回首页": "Home",
-  "返回院庆头像首页": "Return to the avatar studio",
-  "北京大学深圳研究生院 25 周年": "25th anniversary of Peking University Shenzhen Graduate School",
-  "南燕 25 周年 · 院庆头像": "Nanyan 25 · Avatar Studio",
+  "返回头像工坊首页": "Return to the avatar studio",
+  "北京大学深圳研究生院": "Peking University Shenzhen Graduate School",
   "头像框加载失败，请再点一次该头像框。": "The frame could not load. Tap it to try again.",
   "无法读取这张照片，请选择 JPG 或 PNG 图片。": "This photo could not be opened. Choose a JPG or PNG image.",
   "图片生成失败，请重试。": "The image could not be generated. Please try again.",
@@ -221,7 +221,7 @@ for (const frame of siteData.frames) {
   const numbered = frame.name.match(/^(.+) (\d+)$/);
   if (numbered) englishText.set(frame.name, englishText.get(numbered[1]) + " " + numbered[2]);
 }
-englishText.set(`${siteData.frames.length} 款院庆头像框拼成的数字 25`, `The number 25 made from ${siteData.frames.length} anniversary frames`);
+englishText.set(`${siteData.frames.length} 款头像框拼成的数字 25`, `The number 25 made from ${siteData.frames.length} avatar frames`);
 
 let language = "zh-CN";
 try { if (localStorage.getItem("nanyan-language") === "en") language = "en"; } catch {}
@@ -254,7 +254,8 @@ function localize(root) {
 }
 function applyLanguage() {
   document.documentElement.lang = language;
-  document.title = translated("南燕 25 周年 · 院庆头像");
+  document.title = translated("南燕头像工坊");
+  document.querySelector('meta[name="description"]').content = translated("参加校园人格测试，或直接制作一张南燕头像。");
   localize(document.querySelector(".shell"));
   const toggle = document.querySelector("#language-toggle");
   toggle.textContent = language === "en" ? "中文" : "English";
